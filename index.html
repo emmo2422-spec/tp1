@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniBudget - Gestionnaire Intelligent</title>
+    <meta name="description" content="Gérez vos dépenses intelligemment avec MiniBudget.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Toast Notification -->
+        <div id="toast-container" class="toast-container"></div>
+
+        <header class="app-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+                <h1>MiniBudget</h1>
+            </div>
+            <div class="budget-setting">
+                <label for="budget-limit-input">Budget Mensuel (DT)</label>
+                <div class="budget-input-wrapper">
+                    <input type="number" id="budget-limit-input" value="1000" min="0" step="10">
+                    <button id="save-budget-btn" class="btn btn-icon" title="Sauvegarder le budget"><i class="fa-solid fa-check"></i></button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Left Column: Add Expense Form -->
+            <aside class="left-panel">
+                <div class="glass-panel form-panel">
+                    <h2><i class="fa-solid fa-plus-circle"></i> Nouvelle Dépense</h2>
+                    <form id="expense-form" class="input-form">
+                        <div class="form-group">
+                            <label for="expense-desc">Description</label>
+                            <input type="text" id="expense-desc" placeholder="Ex: Courses au supermarché" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="expense-category">Catégorie</label>
+                            <div class="select-wrapper">
+                                <select id="expense-category" required>
+                                    <option value="" disabled selected>Choisir une catégorie</option>
+                                    <option value="alimentation">🍔 Alimentation</option>
+                                    <option value="transport">🚗 Transport</option>
+                                    <option value="logement">🏠 Logement</option>
+                                    <option value="loisirs">🎬 Loisirs</option>
+                                    <option value="sante">💊 Santé</option>
+                                    <option value="autre">📦 Autre</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down select-icon"></i>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="expense-amount">Montant (DT)</label>
+                            <div class="amount-wrapper">
+                                <input type="number" id="expense-amount" placeholder="0.00" min="0.1" step="0.1" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fa-solid fa-plus"></i> Ajouter la Dépense
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Category Breakdown -->
+                <div class="glass-panel breakdown-panel">
+                    <h2><i class="fa-solid fa-chart-pie"></i> Par Catégorie</h2>
+                    <div id="category-breakdown" class="category-breakdown">
+                        <!-- Category items will be injected here -->
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Right Column: Dashboard & List -->
+            <section class="right-panel">
+                <!-- Dashboard Cards -->
+                <div class="dashboard-cards">
+                    <div class="card glass-panel budget-card" id="budget-card">
+                        <div class="card-icon"><i class="fa-solid fa-bullseye"></i></div>
+                        <div class="card-content">
+                            <h3>Budget Global</h3>
+                            <p class="amount" id="display-budget">0 DT</p>
+                        </div>
+                    </div>
+                    <div class="card glass-panel total-card">
+                        <div class="card-icon"><i class="fa-solid fa-chart-line"></i></div>
+                        <div class="card-content">
+                            <h3>Total Dépenses</h3>
+                            <p class="amount" id="display-total">0 DT</p>
+                        </div>
+                    </div>
+                    <div class="card glass-panel balance-card" id="balance-card">
+                        <div class="card-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                        <div class="card-content">
+                            <h3>Reste à dépenser</h3>
+                            <p class="amount" id="display-balance">0 DT</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress bar for budget -->
+                <div class="glass-panel progress-panel">
+                    <div class="progress-header">
+                        <span>Consommation du budget</span>
+                        <span id="budget-percentage">0%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="budget-progress"></div>
+                    </div>
+                </div>
+
+                <!-- Expense List -->
+                <div class="glass-panel list-panel">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-list-ul"></i> Historique des dépenses</h2>
+                        <button id="clear-all-btn" class="btn btn-outline-danger btn-sm">
+                            <i class="fa-solid fa-trash"></i> Tout effacer
+                        </button>
+                    </div>
+                    <div class="expense-list-container">
+                        <ul id="expense-list" class="expense-list">
+                            <!-- Expense items will be injected here -->
+                            <div class="empty-state">
+                                <i class="fa-regular fa-folder-open empty-icon"></i>
+                                <p>Aucune dépense enregistrée. Ajoutez-en une pour commencer !</p>
+                            </div>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
